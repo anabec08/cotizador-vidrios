@@ -231,7 +231,12 @@ function restoreState() {
 const prefersReducedMotion = () =>
   window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches ?? false;
 
-function scrollChatTo(target, { onlyInternal = false, keepHeader = false } = {}) {
+const isEmbedded = () => document.documentElement.classList.contains("is-embed");
+
+function scrollChatTo(
+  target,
+  { onlyInternal = false, keepHeader = false, noPageScroll = false } = {},
+) {
   const scroller = $("chat-scroll");
   if (!scroller || !target) return;
 
@@ -246,7 +251,8 @@ function scrollChatTo(target, { onlyInternal = false, keepHeader = false } = {})
     return;
   }
 
-  if (onlyInternal) return;
+  // Dentro del sitio, en la primera carga no movemos la página que contiene el iframe.
+  if (onlyInternal || noPageScroll) return;
 
   // En móvil la ventana no tiene scroll interno: si mantenemos la cabecera del
   // chat a la vista, la conversación conserva su identidad de mensajería.
@@ -262,7 +268,10 @@ function revealCurrentStep({ animate, firstRender }) {
   if (!panel) return;
 
   const scrollToStep = () =>
-    scrollChatTo(panel, { keepHeader: state.step !== 5 });
+    scrollChatTo(panel, {
+      keepHeader: state.step !== 5,
+      noPageScroll: firstRender && isEmbedded(),
+    });
 
   if (!animate || prefersReducedMotion()) {
     if (typing) typing.hidden = true;

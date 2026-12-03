@@ -1,0 +1,66 @@
+<div class="vc-cot" id="vc-cot">
+  <iframe id="vc-cot-frame" class="vc-cot__frame" title="Cotizador de Vidrios y Aluminios de Calidad" src="about:blank" allow="clipboard-write" hidden></iframe>
+  <div class="vc-cot__fallback" id="vc-cot-fallback" hidden>
+    <p class="vc-cot__fb-title">Cotiza hablando con un asesor</p>
+    <p class="vc-cot__fb-text">El cotizador en línea no está disponible en este momento. Escríbenos por WhatsApp y te ayudamos con tu proyecto.</p>
+    <a class="vc-cot__fb-btn" href="https://wa.me/573142063654?text=Hola%2C%20quiero%20cotizar%20un%20proyecto%20con%20Vidrios%20y%20Aluminios%20de%20Calidad." target="_blank" rel="noopener">Escribir por WhatsApp</a>
+  </div>
+</div>
+<style>
+  .vc-cot { width: 100%; }
+  .vc-cot [hidden] { display: none !important; }
+  .vc-cot__frame { display: block; width: 100%; height: 900px; border: 0; background: transparent; }
+  .vc-cot__fallback { max-width: 560px; margin: 0 auto; padding: 32px; border: 1px solid #dfe3e8; border-radius: 24px; background: #fff; text-align: center; font-family: "DM Sans", sans-serif; color: #17191d; }
+  .vc-cot__fb-title { margin: 0 0 8px; font-family: "Sora", sans-serif; font-size: 22px; font-weight: 600; }
+  .vc-cot__fb-text { margin: 0 0 20px; font-size: 16px; line-height: 1.5; color: #5b6470; }
+  .vc-cot__fb-btn { display: inline-block; padding: 14px 26px; border-radius: 999px; background: #0876d1; color: #fff; font-weight: 600; text-decoration: none; }
+  .vc-cot__fb-btn:hover { background: #1556a8; }
+</style>
+<script>
+(function () {
+  /* ═════════════ ÚNICA LÍNEA QUE SE EDITA ═════════════
+     Dirección donde está publicado el cotizador (sin "/" al final).
+     Ejemplo: "https://cotizador.vidriosdecalidad.com"
+     Vacía = se muestra el aviso con el botón de WhatsApp. */
+  var COTIZADOR_URL = "";
+  /* ═════════════════════════════════════════════════ */
+
+  var frame = document.getElementById("vc-cot-frame");
+  var fallback = document.getElementById("vc-cot-fallback");
+  if (!frame || !fallback) return;
+
+  var base = String(COTIZADOR_URL || "").replace(/\/+$/, "");
+  if (!base) { fallback.hidden = false; return; }
+
+  var origin;
+  try { origin = new URL(base).origin; } catch (e) { fallback.hidden = false; return; }
+
+  /* Enlaces como /cotizar?producto=...&nivel=70 se pasan al cotizador. */
+  var allowed = ["producto", "categoria", "nivel"];
+  var incoming = new URLSearchParams(window.location.search);
+  var out = new URLSearchParams();
+  allowed.forEach(function (key) {
+    var value = incoming.get(key);
+    if (value && /^[A-Za-z0-9_-]{1,80}$/.test(value)) out.set(key, value);
+  });
+  var query = out.toString();
+
+  frame.hidden = false;
+  frame.src = base + "/" + (query ? "?" + query : "");
+
+  /* El cotizador informa su altura real: el iframe se ajusta solo. */
+  var ready = false;
+  window.addEventListener("message", function (event) {
+    if (event.origin !== origin || event.source !== frame.contentWindow) return;
+    var data = event.data;
+    if (!data || data.source !== "vc-cotizador") return;
+    if (data.type === "ready") { ready = true; fallback.hidden = true; }
+    if (data.type === "resize" && typeof data.height === "number" && isFinite(data.height)) {
+      frame.style.height = Math.max(480, Math.min(Math.round(data.height), 8000)) + "px";
+    }
+  });
+
+  /* Si en 12 s no responde, se ofrece WhatsApp debajo sin ocultar nada. */
+  window.setTimeout(function () { if (!ready) fallback.hidden = false; }, 12000);
+})();
+</script>

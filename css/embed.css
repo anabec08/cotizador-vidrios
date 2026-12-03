@@ -1,0 +1,36 @@
+/* Modo incrustado: se activa solo cuando el cotizador vive dentro de un iframe
+   (la clase .is-embed la pone un script mínimo en el <head>). El chat y el
+   resumen conservan su diseño; solo se retira lo que la página de Webflow ya
+   aporta (encabezado y pie) y se evita que el alto dependa de la ventana. */
+
+html.is-embed body {
+  min-height: 0;
+  background: transparent;
+}
+
+html.is-embed .ambient,
+html.is-embed .skip-link,
+html.is-embed .site-header,
+html.is-embed .site-footer {
+  display: none;
+}
+
+/* En pantallas anchas el chat conserva su scroll interno (mismo comportamiento
+   que el original, pero con un tope fijo en vez de depender del alto de la
+   ventana). En móvil crece con su contenido, como en el original. */
+@media (min-width: 981px) {
+  html.is-embed .chat-scroll {
+    max-height: 760px;
+  }
+}
+
+html.is-embed .app-shell {
+  padding-top: 0;
+}
+
+/* El aviso flotante se ancla (por JS) encima del botón usado, no al borde del
+   iframe, que en móvil puede estar muy lejos de la vista del usuario. */
+html.is-embed .toast {
+  position: absolute;
+  bottom: auto;
+}

@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Cotiza ventanas, divisiones de baño, barandas, fachadas, espejos y divisiones de oficina con Vidrios y Aluminios de Calidad SAS." />
+  <meta name="theme-color" content="#17191d" />
+  <title>Cotizador · Vidrios y Aluminios de Calidad SAS</title>
+
+  <link rel="icon" href="../assets/img/brand/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" href="../assets/img/brand/icon-192.png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="../assets/img/brand/icon-192.png" />
+
+  <script>
+    try { if (window.self !== window.top) document.documentElement.classList.add("is-embed"); }
+    catch (e) { document.documentElement.classList.add("is-embed"); }
+  </script>
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/chat.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <link rel="stylesheet" href="../css/embed.css" />
+  <link rel="stylesheet" href="../css/print.css" media="print" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="ambient" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="./index.html">
+      <img
+        class="brand-mark"
+        src="../assets/img/brand/symbol-navy.png"
+        alt=""
+        width="298"
+        height="304"
+        aria-hidden="true"
+      />
+      <span class="brand-copy">
+        <strong>Vidrios y Aluminios</strong>
+        <small>de Calidad SAS · Cotizador</small>
+      </span>
+    </a>
+
+    <div class="header-actions">
+      <button class="btn btn-ghost btn-sm" type="button" id="btn-restart-header">
+        Nueva cotización
+      </button>
+    </div>
+  </header>
+
+  <main class="app-shell" id="main">
+    <section class="workspace" aria-label="Cotizador guiado">
+      <div class="chat-shell">
+        <header class="chat-top">
+          <div class="chat-agent">
+            <span class="chat-avatar chat-avatar-lg">
+              <img
+                src="../assets/img/brand/assistant-avatar.webp"
+                alt=""
+                width="512"
+                height="512"
+                aria-hidden="true"
+              />
+            </span>
+            <span class="chat-agent-copy">
+              <strong>Asesor de Calidad</strong>
+              <span class="chat-online"><i aria-hidden="true"></i> En línea · respuesta guiada</span>
+            </span>
+          </div>
+
+          <div
+            class="chat-progress"
+            id="chat-progress"
+            role="progressbar"
+            aria-label="Progreso de la cotización"
+            aria-valuemin="1"
+            aria-valuemax="5"
+            aria-valuenow="1"
+          >
+            <span class="chat-progress-label" id="chat-step-label">Paso 1 de 5 · Proyecto</span>
+            <span class="chat-progress-track"><span id="chat-progress-bar"></span></span>
+          </div>
+        </header>
+
+        <div class="chat-scroll" id="chat-scroll">
+          <div class="chat-log" id="chat-log">
+            <div class="chat-history" id="chat-history"></div>
+
+            <div class="chat-typing" id="typing-indicator" hidden aria-hidden="true">
+              <span class="msg-avatar">
+                <img
+                  src="../assets/img/brand/assistant-avatar.webp"
+                  alt=""
+                  width="512"
+                  height="512"
+                  aria-hidden="true"
+                />
+              </span>
+              <span class="typing-bubble"><i></i><i></i><i></i></span>
+            </div>
+
+            <!-- PASO 1 · PROYECTO -->
+            <section class="panel step-panel" data-step="1" aria-labelledby="step-title">
+              <div class="msg msg-bot">
+                <span class="msg-avatar">
+                  <img
+                    src="../assets/img/brand/assistant-avatar.webp"
+                    alt=""
+                    width="512"
+                    height="512"
+                    aria-hidden="true"
+                  />
+                </span>
+                <div class="msg-bubble">
+                  <p class="msg-eyebrow">Paso 1 de 5</p>
+                  <h1 id="step-title">¡Hola! ¿Qué proyecto quieres cotizar?</h1>
+                  <p class="msg-sub">
+                    Soy tu asesor virtual. Elige una línea y te acompaño paso a paso para calcular el
+                    valor al instante.
+                  </p>
+                </div>
+              </div>
+
+              <div class="msg-options">
+                <div class="option-grid option-grid-categories" id="category-grid"></div>
+                <p class="hint">
+                  ¿No sabes cuál elegir? Escríbenos por WhatsApp y te ayudamos a identificarlo.
+                </p>
+              </div>
+            </section>
+
+            <!-- PASO 2 · SISTEMA -->
+            <section class="panel step-panel" data-step="2" aria-labelledby="step-2-title" hidden>
+              <div class="msg msg-bot">
+                <span class="msg-avatar">
+                  <img
+                    src="../assets/img/brand/assistant-avatar.webp"
+                    alt=""
+                    width="512"
+                    height="512"
+                    aria-hidden="true"
+                  />
+                </span>
+                <div class="msg-bubble">
+                  <p class="msg-eyebrow">Paso 2 de 5</p>
+                  <h1 id="step-2-title">¿Qué sistema necesitas?</h1>
+                  <p class="msg-sub">
+                    Línea elegida: <strong id="step-2-category">Sistema</strong>. Toca una opción
+                    para ver su precio base y continuar.
+                  </p>
+                </div>
+              </div>
+
+              <div class="msg-options">
+                <div class="option-grid option-grid-products" id="product-grid"></div>
+              </div>
+            </section>
+
+            <!-- PASO 3 · MEDIDAS -->
+            <section class="panel step-panel" data-step="3" aria-labelledby="step-3-title" hidden>
+              <div class="msg msg-bot">
+                <span class="msg-avatar">
+                  <img
+                    src="../assets/img/brand/assistant-avatar.webp"
+                    alt=""
+                    width="512"
+                    height="512"
+                    aria-hidden="true"
+                  />
+                </span>
+                <div class="msg-bubble">
+                  <div class="msg-bubble-head">
+                    <p class="msg-eyebrow">Paso 3 de 5</p>
+                    <span class="unit-badge" id="measure-unit">m²</span>
+                  </div>
+                  <h1 id="step-3-title">Cuéntame las medidas</h1>
+                  <p class="msg-sub" id="measure-lead">
+                    Indica las medidas en centímetros. Puedes ajustarlas después con el asesor.
+                  </p>
+                </div>
+              </div>
+
+              <div class="msg-options">
+                <div class="measure-grid">
+                  <label class="field">
+                    <span class="field-label" id="width-label">Ancho <em>(cm)</em></span>
+                    <input
+                      type="number"
+                      id="input-width"
+                      inputmode="decimal"
+                      min="30"
+                      max="600"
+                      step="1"
+                      placeholder="Ej. 200"
+                      autocomplete="off"
+                    />
+                    <span class="field-hint">De borde a borde del vano.</span>
+                  </label>
+
+                  <label class="field" id="height-field">
+                    <span class="field-label">Alto <em>(cm)</em></span>
+                    <input
+                      type="number"
+                      id="input-height"
+                      inputmode="decimal"
+                      min="30"
+                      max="600"
+                      step="1"
+                      placeholder="Ej. 180"
+                      autocomplete="off"
+                    />
+                    <span class="field-hint">Del piso al marco superior.</span>
+                  </label>
+
+                  <div class="field">
+                    <span class="field-label">Cantidad</span>
+                    <div class="stepper-input">
+                      <button type="button" class="stepper-input-btn" data-qty="-1" aria-label="Restar una unidad">−</button>
+                      <input
+                        type="number"
+                        id="input-quantity"
+                        inputmode="numeric"
+                        min="1"
+                        max="50"
+                        step="1"
+                        value="1"
+                        aria-label="Cantidad de unidades"
+                      />
+                      <button type="button" class="stepper-input-btn" data-qty="1" aria-label="Sumar una unidad">+</button>
+                    </div>
+                    <span class="field-hint">Unidades iguales con estas medidas.</span>
+                  </div>
+                </div>
+
+                <div class="measure-readout is-empty" id="measure-readout" aria-live="polite"></div>
+
+                <details class="help-block">
+                  <summary>Cómo tomar las medidas</summary>
+                  <div class="help-content">
+                    <ul>
+                      <li>Mide el <strong>ancho</strong> y el <strong>alto</strong> del espacio terminado, sin marcos viejos.</li>
+                      <li>Usa un metro metálico y registra los centímetros exactos.</li>
+                      <li>Si el vano no está a plomo, toma la medida más pequeña.</li>
+                      <li>Para barandas, mide el <strong>largo total</strong> del tramo en centímetros.</li>
+                      <li>El asesor verifica las medidas finales antes de fabricar.</li>
+                    </ul>
+                  </div>
+                </details>
+              </div>
+            </section>
+
+            <!-- PASO 4 · CONFIGURACIÓN -->
+            <section class="panel step-panel" data-step="4" aria-labelledby="step-4-title" hidden>
+              <div class="msg msg-bot">
+                <span class="msg-avatar">
+                  <img
+                    src="../assets/img/brand/assistant-avatar.webp"
+                    alt=""
+                    width="512"
+                    height="512"
+                    aria-hidden="true"
+                  />
+                </span>
+                <div class="msg-bubble">
+                  <p class="msg-eyebrow">Paso 4 de 5</p>
+                  <h1 id="step-4-title">Personaliza tu proyecto</h1>
+                  <p class="msg-sub">
+                    Elige vidrio, acabado y accesorios. El valor se actualiza en el resumen mientras
+                    decides.
+                  </p>
+                </div>
+              </div>
+
+              <div class="msg-options">
+                <div class="config-block" id="glass-block">
+                  <div class="block-head">
+                    <h2>Tipo de vidrio</h2>
+                    <p>El recargo se aplica sobre el precio del producto.</p>
+                  </div>
+                  <div class="option-grid option-grid-compact" id="glass-grid"></div>
+                </div>
+
+                <div class="config-block" id="finish-block">
+                  <div class="block-head">
+                    <h2>Acabado del perfil</h2>
+                    <p>Colores y terminaciones disponibles para este sistema.</p>
+                  </div>
+                  <div class="chip-row chip-row-wrap" id="finish-grid"></div>
+                </div>
+
+                <div class="config-block" id="accessory-block">
+                  <div class="block-head">
+                    <h2>Accesorios <span class="muted">(opcional)</span></h2>
+                    <p>Selecciona los que necesites. Puedes quitarlos después.</p>
+                  </div>
+                  <div class="option-grid option-grid-compact" id="accessory-grid"></div>
+                </div>
+
+                <div class="config-row">
+                  <label class="field">
+                    <span class="field-label">Zona de instalación</span>
+                    <select id="input-zone">
+                      <option value="">Selecciona tu zona</option>
+                    </select>
+                    <span class="field-hint">El transporte cambia según la distancia.</span>
+                  </label>
+
+                  <label class="switch-field">
+                    <span class="switch-copy">
+                      <strong>Incluir instalación</strong>
+                      <small>Se suma un porcentaje según el sistema elegido.</small>
+                    </span>
+                    <input type="checkbox" id="input-install" checked />
+                    <span class="switch" aria-hidden="true"></span>
+                  </label>
+                </div>
+              </div>
+            </section>
+
+            <!-- PASO 5 · COTIZACIÓN -->
+            <section class="panel step-panel step-result" data-step="5" aria-labelledby="step-5-title" hidden>
+              <div class="msg msg-bot">
+                <span class="msg-avatar">
+                  <img
+                    src="../assets/img/brand/assistant-avatar.webp"
+                    alt=""
+                    width="512"
+                    height="512"
+                    aria-hidden="true"
+                  />
+                </span>
+                <div class="msg-bubble">
+                  <p class="msg-eyebrow">Paso 5 de 5</p>
+                  <h1 id="step-5-title">Tu cotización está lista</h1>
+                  <p class="msg-sub">
+                    Revisa el detalle, descarga el PDF y compártela con un asesor para validar
+                    medidas.
+                  </p>
+                </div>
+              </div>
+
+              <div class="msg-options">
+                <div class="result-layout">
+                  <article class="quote-document" id="quote-document" aria-live="polite"></article>
+
+                  <aside class="result-actions">
+                    <div class="action-card">
+                      <h2>Enviar a WhatsApp</h2>
+                      <p class="action-text">Completa tus datos para compartir la cotización con un asesor.</p>
+
+                      <form id="customer-form" novalidate>
+                        <label class="field">
+                          <span class="field-label">Nombre completo</span>
+                          <input type="text" id="customer-name" autocomplete="name" placeholder="Ej. Ana Pérez" />
+                        </label>
+
+                        <label class="field">
+                          <span class="field-label">Teléfono / WhatsApp</span>
+                          <input type="tel" id="customer-phone" autocomplete="tel" placeholder="Ej. 300 123 4567" />
+                        </label>
+
+                        <label class="field">
+                          <span class="field-label">Correo <em>(opcional)</em></span>
+                          <input type="email" id="customer-email" autocomplete="email" placeholder="tucorreo@ejemplo.com" />
+                        </label>
+
+                        <label class="field">
+                          <span class="field-label">Notas <em>(opcional)</em></span>
+                          <input type="text" id="customer-notes" placeholder="Ciudad, piso, detalles de acceso…" />
+                        </label>
+
+                        <button class="btn btn-whatsapp btn-block" type="submit">
+                          <span data-wa-icon></span>
+                          Enviar por WhatsApp
+                        </button>
+                        <p class="form-note">Tus datos se usan solo para responder esta cotización.</p>
+                      </form>
+                    </div>
+
+                    <div class="action-card">
+                      <h2>Documento</h2>
+                      <div class="action-stack">
+                        <button class="btn btn-primary btn-block" type="button" id="btn-print">Descargar PDF</button>
+                        <button class="btn btn-secondary btn-block" type="button" id="btn-copy">Copiar resumen</button>
+                        <button class="btn btn-ghost btn-block" type="button" id="btn-edit">Editar cotización</button>
+                        <button class="btn btn-ghost btn-block" type="button" id="btn-restart">Nueva cotización</button>
+                      </div>
+                    </div>
+                  </aside>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <div class="panel-nav chat-compose" id="panel-nav">
+          <button class="btn btn-ghost" type="button" id="btn-back">Atrás</button>
+          <div class="panel-nav-right">
+            <span class="nav-note" id="nav-note"></span>
+            <button class="btn btn-primary" type="button" id="btn-next">Continuar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="summary" aria-label="Resumen de la cotización">
+      <div class="summary-card">
+        <p class="summary-eyebrow">Resumen</p>
+        <div id="summary-body"></div>
+      </div>
+      <p class="summary-foot" id="summary-foot">Precios en COP. El total final incluye IVA.</p>
+      <p class="demo-note" id="demo-note" hidden>Versión de demostración: los valores son de referencia y se confirman con un asesor.</p>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      <strong>Vidrios y Aluminios de Calidad SAS</strong> · Cotizador de proyectos
+      <span class="footer-sep">·</span>
+      Hecho por Fabox
+    </p>
+    <p class="footer-note">
+      Precios de referencia sujetos a verificación técnica. La cotización no constituye una oferta definitiva.
+    </p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <p class="noscript">Este cotizador necesita JavaScript activado para funcionar.</p>
+  </noscript>
+
+  <script type="module" src="../js/embed.js"></script>
+  <script type="module" src="../js/app.js"></script>
+</body>
+</html>

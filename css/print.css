@@ -1,0 +1,158 @@
+/* ==========================================================================
+   print.css · Documento limpio para PDF / impresión
+   ========================================================================== */
+
+@page {
+  size: A4;
+  margin: 10mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #fff !important;
+    min-height: auto;
+  }
+
+  /* La cotización usa tipografía en rem: una base algo menor permite que el
+     documento quepa en una sola hoja A4 sin perder legibilidad. */
+  html {
+    font-size: 13.5px;
+  }
+
+  /* Fuera todo lo que no hace parte del documento. */
+  .skip-link,
+  .ambient,
+  .site-header,
+  .site-footer,
+  .toast,
+  noscript,
+  .chat-top,
+  .chat-history,
+  .chat-typing,
+  .chat-compose,
+  .msg,
+  .result-actions,
+  .panel-nav,
+  .summary,
+  .step-panel[data-step="1"],
+  .step-panel[data-step="2"],
+  .step-panel[data-step="3"],
+  .step-panel[data-step="4"] {
+    display: none !important;
+  }
+
+  /* Los contenedores se aplanan para que el documento fluya desde el inicio. */
+  body,
+  #main,
+  .app-shell,
+  .workspace,
+  .chat-shell,
+  .chat-scroll,
+  .chat-log,
+  .msg-options,
+  .step-result,
+  .result-layout {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+    max-height: none !important;
+    overflow: visible !important;
+    background: #fff !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  #quote-document {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: #fff;
+    box-shadow: none;
+    font-size: 0.9rem;
+  }
+
+  .doc-head,
+  .doc-meta,
+  .doc-table,
+  .doc-totals,
+  .doc-warnings,
+  .doc-terms,
+  .doc-foot {
+    break-inside: avoid;
+  }
+
+  .doc-head {
+    padding-bottom: 10px;
+  }
+
+  .doc-lockup {
+    width: 54mm;
+  }
+
+  .doc-meta {
+    gap: 8px;
+    margin: 10px 0;
+  }
+
+  .doc-meta > div {
+    padding: 8px 10px;
+  }
+
+  .doc-table {
+    margin: 2px 0 10px;
+  }
+
+  .doc-table th {
+    padding: 7px 9px;
+  }
+
+  .doc-table td {
+    padding: 7px 9px;
+  }
+
+  .doc-totals {
+    gap: 2px;
+  }
+
+  .doc-totals > div {
+    padding: 2px;
+  }
+
+  .doc-grand {
+    margin-top: 4px;
+    padding: 9px 12px !important;
+  }
+
+  .doc-warnings {
+    margin-top: 10px;
+    padding: 10px 12px;
+  }
+
+  .doc-terms {
+    margin-top: 10px;
+    padding-top: 9px;
+  }
+
+  .doc-foot {
+    margin-top: 12px;
+    padding-top: 8px;
+  }
+
+  .doc-grand,
+  .doc-warnings,
+  .doc-table th,
+  .doc-logo {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}
